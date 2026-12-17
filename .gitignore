@@ -1,0 +1,39 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+.eggs/
+dist/
+build/
+
+# Virtual environments
+venv/
+env/
+.env/
+
+# Environment variables
+.env
+.env.*
+
+# ML artifacts — datasets, checkpoints, evaluation output
+data/
+/models/
+/verify_models/
+*.pth
+*.pt
+results/
+verify_results.json
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Node
+node_modules/
+frontend/build/
+
+# macOS
+.DS_Store
+
+# IDE
+.idea/
