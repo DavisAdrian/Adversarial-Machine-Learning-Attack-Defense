@@ -1,0 +1,100 @@
+{
+  "settings": {
+    "seed": 42,
+    "epsilon_linf": 0.03137254901960784,
+    "epsilon_linf_over_255": 8,
+    "pgd_alpha": 0.00784313725490196,
+    "pgd_steps_eval": 20,
+    "pgd_restarts_eval": 5,
+    "pgd_steps_adv_train": 7,
+    "pgd_restarts_adv_train": 1,
+    "cw_c_init": 0.01,
+    "cw_iters": 200,
+    "cw_binary_search_steps": 5,
+    "targeted_rule": "(true_label + 1) % 10",
+    "test_images": 10000,
+    "train_images": 45000,
+    "val_images": 5000,
+    "checkpoint_selection": "best validation accuracy (val split of train set, not test set)",
+    "epochs_baseline": 30,
+    "epochs_adversarial": 30
+  },
+  "baseline": {
+    "clean_accuracy": 84.69,
+    "FGSM": {
+      "accuracy_under_attack": 2.4,
+      "untargeted_success_rate": 97.17,
+      "targeted_success_rate": 47.44,
+      "settings": {
+        "epsilon": 0.03137254901960784,
+        "norm": "Linf",
+        "type": "untargeted + targeted"
+      }
+    },
+    "PGD": {
+      "accuracy_under_attack": 0.0,
+      "untargeted_success_rate": 100.0,
+      "targeted_success_rate": 98.89,
+      "settings": {
+        "epsilon": 0.03137254901960784,
+        "alpha": 0.00784313725490196,
+        "steps": 20,
+        "restarts": 5,
+        "norm": "Linf",
+        "targeted_rule": "(true_label+1)%10"
+      }
+    },
+    "CW_L2": {
+      "accuracy_under_attack": 2.02,
+      "untargeted_success_rate": 97.61,
+      "settings": {
+        "c_init": 0.01,
+        "binary_search_steps": 5,
+        "iterations": 200,
+        "norm": "L2"
+      }
+    }
+  },
+  "adv_trained": {
+    "clean_accuracy": 59.9,
+    "FGSM": {
+      "accuracy_under_attack": 37.22,
+      "untargeted_success_rate": 37.86,
+      "targeted_success_rate": 12.61,
+      "settings": {
+        "epsilon": 0.03137254901960784,
+        "norm": "Linf",
+        "type": "untargeted + targeted"
+      }
+    },
+    "PGD": {
+      "accuracy_under_attack": 34.04,
+      "untargeted_success_rate": 43.17,
+      "targeted_success_rate": 15.11,
+      "settings": {
+        "epsilon": 0.03137254901960784,
+        "alpha": 0.00784313725490196,
+        "steps": 20,
+        "restarts": 5,
+        "norm": "Linf",
+        "targeted_rule": "(true_label+1)%10"
+      }
+    },
+    "CW_L2": {
+      "accuracy_under_attack": 58.7,
+      "untargeted_success_rate": 2.0,
+      "settings": {
+        "c_init": 0.01,
+        "binary_search_steps": 5,
+        "iterations": 200,
+        "norm": "L2"
+      }
+    }
+  },
+  "improvement_ratio_pgd": {
+    "baseline_pgd_accuracy": 0.0,
+    "adv_trained_pgd_accuracy": 34.04,
+    "measured_ratio": null,
+    "claimed_ratio": 6.3
+  }
+}

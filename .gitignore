@@ -25,6 +25,9 @@ data/
 results/
 verify_results.json
 
+# Private audit notes — not for public repo
+resume_claims.md
+
 # Jupyter
 .ipynb_checkpoints/
 
