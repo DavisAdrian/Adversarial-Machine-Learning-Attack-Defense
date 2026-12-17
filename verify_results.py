@@ -249,7 +249,7 @@ def cw_l2(model, images, labels, device,
     c    = torch.full((B,), c_init, device=device)
 
     for _ in range(binary_search_steps):
-        w = torch.zeros_like(images, requires_grad=True)
+        w = torch.atanh((2 * images - 1) * 0.999999).detach().requires_grad_(True)
         opt = optim.Adam([w], lr=lr)
 
         for _ in range(num_iter):
