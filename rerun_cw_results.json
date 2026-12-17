@@ -1,0 +1,29 @@
+{
+  "note": "C&W L2 re-evaluation with fixed binary search. Original run used c_init=0.01 / steps=5 (max c=0.32); this run uses c_init=1.0 / steps=9 (max c=256).",
+  "settings": {
+    "checkpoint": "/content/drive/MyDrive/adversarial_ml_verify/adv_trained_cifar10.pth",
+    "c_init": 1.0,
+    "binary_search_steps": 9,
+    "max_c_if_all_fail": 256.0,
+    "iterations": 200,
+    "norm": "L2",
+    "images_tested": 10000,
+    "device": "cuda"
+  },
+  "results": {
+    "n_tested": 10000,
+    "n_successful": 9996,
+    "success_rate": 99.96,
+    "mean_l2_successful": 0.7411,
+    "min_l2_successful": 0.0,
+    "max_l2_successful": 8.3157,
+    "elapsed_seconds": 2017.3
+  },
+  "original_verify_results": {
+    "c_init": 0.01,
+    "binary_search_steps": 5,
+    "max_c_if_all_fail": 0.32,
+    "success_rate": 2.0,
+    "accuracy_under_attack": 58.7
+  }
+}
