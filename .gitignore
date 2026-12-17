@@ -24,6 +24,7 @@ data/
 *.pt
 results/
 verify_results.json
+rerun_cw_results.json
 
 # Private audit notes — not for public repo
 resume_claims.md
